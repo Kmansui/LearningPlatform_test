@@ -8,7 +8,6 @@ const api = axios.create({
   },
 });
 
-// Request Interceptor
 api.interceptors.request.use(
   (config) => {
     console.log(`[Request] ${config.method?.toUpperCase()} ${config.url}`);
@@ -20,7 +19,6 @@ api.interceptors.request.use(
   }
 );
 
-// Response Interceptor
 api.interceptors.response.use(
   (response) => {
     console.log(`[Response] ${response.status} ${response.config.url}`);

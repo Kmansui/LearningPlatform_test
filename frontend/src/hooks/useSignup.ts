@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { userApi } from '../api/userApi';
-import type { CreateUserRequest, UserResponse, ErrorResponse } from '../types/user';
+import type { CreateUserRequest, UserResponse } from '../types/user';
 
 interface UseSignupReturn {
   signup: (request: CreateUserRequest) => Promise<void>;

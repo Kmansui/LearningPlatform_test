@@ -26,3 +26,7 @@ logging:
   level:
     org.hibernate.SQL: debug
     org.hibernate.type.descriptor.sql.BasicBinder: trace
+
+jwt:
+  secret: learning-platform-secret-key-for-jwt-token-generation-minimum-256-bits
+  expiration: 86400000

@@ -1,9 +1,11 @@
 import { useState, FormEvent, ChangeEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useSignup } from '../hooks/useSignup';
 import type { CreateUserRequest } from '../types/user';
 import './SignupPage.css';
 
 export const SignupPage = () => {
+  const navigate = useNavigate();
   const { signup, loading, error, success, user } = useSignup();
   const [formData, setFormData] = useState<CreateUserRequest>({
     name: '',
@@ -24,7 +26,6 @@ export const SignupPage = () => {
       [name]: value,
     }));
 
-    // Clear validation error when user starts typing
     if (validationErrors[name as keyof typeof validationErrors]) {
       setValidationErrors((prev) => ({
         ...prev,
@@ -36,14 +37,12 @@ export const SignupPage = () => {
   const validate = (): boolean => {
     const errors: typeof validationErrors = {};
 
-    // Name validation
     if (!formData.name.trim()) {
       errors.name = 'Name is required';
     } else if (formData.name.length < 2 || formData.name.length > 50) {
       errors.name = 'Name must be between 2 and 50 characters';
     }
 
-    // Email validation
     if (!formData.email.trim()) {
       errors.email = 'Email is required';
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
@@ -52,7 +51,6 @@ export const SignupPage = () => {
       errors.email = 'Email must be less than 100 characters';
     }
 
-    // Password validation
     if (!formData.password) {
       errors.password = 'Password is required';
     } else if (formData.password.length < 8 || formData.password.length > 100) {
@@ -85,10 +83,10 @@ export const SignupPage = () => {
             <p><strong>가입일:</strong> {new Date(user.createdAt).toLocaleString('ko-KR')}</p>
           </div>
           <button
-            onClick={() => window.location.reload()}
+            onClick={() => navigate('/login')}
             className="btn-secondary"
           >
-            새로운 회원 가입하기
+            로그인하러 가기
           </button>
         </div>
       </div>

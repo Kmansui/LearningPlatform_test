@@ -46,24 +46,4 @@ public class User extends BaseTimeEntity {
             .status(UserStatus.ACTIVE)
             .build();
     }
-
-    public void updateName(String name) {
-        this.name = name;
-    }
-
-    public void updatePassword(String password) {
-        this.password = password;
-    }
-
-    public void deactivate() {
-        this.status = UserStatus.INACTIVE;
-    }
-
-    public void activate() {
-        this.status = UserStatus.ACTIVE;
-    }
-
-    public void delete() {
-        this.status = UserStatus.DELETED;
-    }
 }
