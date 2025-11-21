@@ -2,7 +2,14 @@
   "permissions": {
     "allow": [
       "Bash(tree:*)",
-      "Bash(wc:*)"
+      "Bash(wc:*)",
+      "Bash(nul)",
+      "Bash(mkdir:*)",
+      "Bash(./gradlew build:*)",
+      "Bash(gradle build:*)",
+      "Bash(npm install:*)",
+      "Bash(pkill:*)",
+      "Bash(cat:*)"
     ],
     "deny": [],
     "ask": []
