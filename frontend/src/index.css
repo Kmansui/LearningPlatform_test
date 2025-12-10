@@ -1,3 +1,30 @@
+@import "tailwindcss";
+
+/* ===== Design Tokens (CSS Variables) ===== */
+:root {
+  /* Brand Colors */
+  --color-brand-blue: #6778ff;
+  --color-brand-purple: #a855f7;
+  --color-brand-cyan: #6bc2f0;
+  --color-brand-green: #70f2a0;
+
+  /* TU (Tenant User) - Dark Mode */
+  --color-tu-bg: #0a0a0a;
+  --color-tu-card: rgba(255, 255, 255, 0.05);
+  --color-tu-card-hover: rgba(255, 255, 255, 0.1);
+  --color-tu-border: rgba(255, 255, 255, 0.1);
+  --color-tu-text: #ffffff;
+  --color-tu-text-secondary: #d1d5db;
+
+  /* TO (Tenant Operator) - Admin Theme */
+  --color-to-sidebar: #1a1a1a;
+  --color-to-main: #2a2a2a;
+  --color-to-card: #3a3a3a;
+  --color-to-text: #ffffff;
+  --color-to-text-secondary: #9ca3af;
+}
+
+/* ===== Base Styles ===== */
 * {
   margin: 0;
   padding: 0;
@@ -5,10 +32,72 @@
 }
 
 body {
-  margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== Custom Color Utilities ===== */
+/* Background Colors */
+.bg-tu-bg { background-color: var(--color-tu-bg); }
+.bg-tu-card { background-color: var(--color-tu-card); }
+.bg-tu-card-hover { background-color: var(--color-tu-card-hover); }
+.bg-to-sidebar { background-color: var(--color-to-sidebar); }
+.bg-to-main { background-color: var(--color-to-main); }
+.bg-to-card { background-color: var(--color-to-card); }
+
+.bg-brand-blue { background-color: var(--color-brand-blue); }
+.bg-brand-purple { background-color: var(--color-brand-purple); }
+.bg-brand-cyan { background-color: var(--color-brand-cyan); }
+.bg-brand-green { background-color: var(--color-brand-green); }
+
+.bg-brand-blue\/20 { background-color: rgba(103, 120, 255, 0.2); }
+.bg-brand-purple\/20 { background-color: rgba(168, 85, 247, 0.2); }
+.bg-brand-cyan\/20 { background-color: rgba(107, 194, 240, 0.2); }
+.bg-brand-green\/20 { background-color: rgba(112, 242, 160, 0.2); }
+
+/* Text Colors */
+.text-tu-text { color: var(--color-tu-text); }
+.text-tu-text-secondary { color: var(--color-tu-text-secondary); }
+.text-to-text { color: var(--color-to-text); }
+.text-to-text-secondary { color: var(--color-to-text-secondary); }
+
+.text-brand-blue { color: var(--color-brand-blue); }
+.text-brand-purple { color: var(--color-brand-purple); }
+.text-brand-cyan { color: var(--color-brand-cyan); }
+.text-brand-green { color: var(--color-brand-green); }
+
+/* Border Colors */
+.border-tu-border { border-color: var(--color-tu-border); }
+
+/* Focus Ring */
+.focus\:ring-brand-purple:focus {
+  --tw-ring-color: var(--color-brand-purple);
+}
+.focus\:border-brand-purple:focus {
+  border-color: var(--color-brand-purple);
+}
+
+/* ===== Utility Classes ===== */
+.gradient-text {
+  background: linear-gradient(to right, var(--color-brand-blue), var(--color-brand-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-bg {
+  background: linear-gradient(to right, var(--color-brand-blue), var(--color-brand-purple));
+}
+
+.glass {
+  background: var(--color-tu-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-tu-border);
+}
+
+.glass-hover:hover {
+  background: var(--color-tu-card-hover);
 }

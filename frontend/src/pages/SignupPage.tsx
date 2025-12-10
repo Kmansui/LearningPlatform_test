@@ -1,8 +1,9 @@
 import { useState, FormEvent, ChangeEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useSignup } from '../hooks/useSignup';
+import { User, Mail, Lock, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { Button, Card, Input, Label, Badge } from '../components/common';
 import type { CreateUserRequest } from '../types/user';
-import './SignupPage.css';
 
 export const SignupPage = () => {
   const navigate = useNavigate();
@@ -38,23 +39,23 @@ export const SignupPage = () => {
     const errors: typeof validationErrors = {};
 
     if (!formData.name.trim()) {
-      errors.name = 'Name is required';
+      errors.name = '이름을 입력해주세요';
     } else if (formData.name.length < 2 || formData.name.length > 50) {
-      errors.name = 'Name must be between 2 and 50 characters';
+      errors.name = '이름은 2~50자 사이여야 합니다';
     }
 
     if (!formData.email.trim()) {
-      errors.email = 'Email is required';
+      errors.email = '이메일을 입력해주세요';
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      errors.email = 'Email must be valid';
+      errors.email = '올바른 이메일 형식이 아닙니다';
     } else if (formData.email.length > 100) {
-      errors.email = 'Email must be less than 100 characters';
+      errors.email = '이메일은 100자 이하여야 합니다';
     }
 
     if (!formData.password) {
-      errors.password = 'Password is required';
+      errors.password = '비밀번호를 입력해주세요';
     } else if (formData.password.length < 8 || formData.password.length > 100) {
-      errors.password = 'Password must be between 8 and 100 characters';
+      errors.password = '비밀번호는 8~100자 사이여야 합니다';
     }
 
     setValidationErrors(errors);
@@ -73,99 +74,142 @@ export const SignupPage = () => {
 
   if (success && user) {
     return (
-      <div className="signup-container">
-        <div className="success-card">
-          <h2>🎉 회원가입 성공!</h2>
-          <div className="user-info">
-            <p><strong>이름:</strong> {user.name}</p>
-            <p><strong>이메일:</strong> {user.email}</p>
-            <p><strong>상태:</strong> {user.status}</p>
-            <p><strong>가입일:</strong> {new Date(user.createdAt).toLocaleString('ko-KR')}</p>
-          </div>
-          <button
-            onClick={() => navigate('/login')}
-            className="btn-secondary"
-          >
-            로그인하러 가기
-          </button>
+      <div className="min-h-screen bg-tu-bg flex items-center justify-center p-4">
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute -top-40 -right-40 w-80 h-80 bg-brand-green/20 rounded-full blur-3xl" />
+          <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-brand-cyan/20 rounded-full blur-3xl" />
         </div>
+
+        <Card variant="glass" className="relative w-full max-w-md p-8 text-center">
+          <div className="w-16 h-16 bg-brand-green/20 rounded-full flex items-center justify-center mx-auto mb-4">
+            <CheckCircle2 className="h-8 w-8 text-brand-green" />
+          </div>
+          <h2 className="text-2xl font-bold text-white mb-2">회원가입 완료!</h2>
+          <p className="text-tu-text-secondary mb-6">환영합니다, {user.name}님</p>
+
+          <div className="glass rounded-xl p-4 mb-6 text-left space-y-3">
+            <div className="flex justify-between items-center">
+              <span className="text-tu-text-secondary text-sm">이름</span>
+              <span className="text-white">{user.name}</span>
+            </div>
+            <div className="flex justify-between items-center">
+              <span className="text-tu-text-secondary text-sm">이메일</span>
+              <span className="text-white">{user.email}</span>
+            </div>
+            <div className="flex justify-between items-center">
+              <span className="text-tu-text-secondary text-sm">상태</span>
+              <Badge variant="active">{user.status}</Badge>
+            </div>
+            <div className="flex justify-between items-center">
+              <span className="text-tu-text-secondary text-sm">가입일</span>
+              <span className="text-white">{new Date(user.createdAt).toLocaleDateString('ko-KR')}</span>
+            </div>
+          </div>
+
+          <Button onClick={() => navigate('/login')} className="w-full">
+            로그인하러 가기
+          </Button>
+        </Card>
       </div>
     );
   }
 
   return (
-    <div className="signup-container">
-      <div className="signup-card">
-        <h1>회원가입</h1>
-        <p className="subtitle">Learning Platform에 오신 것을 환영합니다</p>
+    <div className="min-h-screen bg-tu-bg flex items-center justify-center p-4">
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute -top-40 -right-40 w-80 h-80 bg-brand-purple/20 rounded-full blur-3xl" />
+        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-brand-blue/20 rounded-full blur-3xl" />
+      </div>
 
-        <form onSubmit={handleSubmit} className="signup-form">
-          <div className="form-group">
-            <label htmlFor="name">이름</label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              className={validationErrors.name ? 'error' : ''}
-              placeholder="홍길동"
-              disabled={loading}
-            />
+      <Card variant="glass" className="relative w-full max-w-md p-8">
+        <div className="text-center mb-8">
+          <h1 className="text-3xl font-bold gradient-text mb-2">MZRUN</h1>
+          <p className="text-tu-text-secondary">새로운 계정을 만들어보세요</p>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <div className="space-y-2">
+            <Label htmlFor="name">이름</Label>
+            <div className="relative">
+              <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/40" />
+              <Input
+                type="text"
+                id="name"
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                error={!!validationErrors.name}
+                placeholder="홍길동"
+                disabled={loading}
+                className="pl-10"
+              />
+            </div>
             {validationErrors.name && (
-              <span className="error-message">{validationErrors.name}</span>
+              <p className="text-red-400 text-xs mt-1">{validationErrors.name}</p>
             )}
           </div>
 
-          <div className="form-group">
-            <label htmlFor="email">이메일</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              className={validationErrors.email ? 'error' : ''}
-              placeholder="hong@example.com"
-              disabled={loading}
-            />
+          <div className="space-y-2">
+            <Label htmlFor="email">이메일</Label>
+            <div className="relative">
+              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/40" />
+              <Input
+                type="email"
+                id="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                error={!!validationErrors.email}
+                placeholder="hong@example.com"
+                disabled={loading}
+                className="pl-10"
+              />
+            </div>
             {validationErrors.email && (
-              <span className="error-message">{validationErrors.email}</span>
+              <p className="text-red-400 text-xs mt-1">{validationErrors.email}</p>
             )}
           </div>
 
-          <div className="form-group">
-            <label htmlFor="password">비밀번호</label>
-            <input
-              type="password"
-              id="password"
-              name="password"
-              value={formData.password}
-              onChange={handleChange}
-              className={validationErrors.password ? 'error' : ''}
-              placeholder="8자 이상 입력하세요"
-              disabled={loading}
-            />
+          <div className="space-y-2">
+            <Label htmlFor="password">비밀번호</Label>
+            <div className="relative">
+              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/40" />
+              <Input
+                type="password"
+                id="password"
+                name="password"
+                value={formData.password}
+                onChange={handleChange}
+                error={!!validationErrors.password}
+                placeholder="8자 이상 입력하세요"
+                disabled={loading}
+                className="pl-10"
+              />
+            </div>
             {validationErrors.password && (
-              <span className="error-message">{validationErrors.password}</span>
+              <p className="text-red-400 text-xs mt-1">{validationErrors.password}</p>
             )}
           </div>
 
           {error && (
-            <div className="alert alert-error">
-              <strong>오류:</strong> {error}
+            <div className="flex items-center gap-2 p-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-sm">
+              <AlertCircle className="h-4 w-4 flex-shrink-0" />
+              <span>{error}</span>
             </div>
           )}
 
-          <button
-            type="submit"
-            className="btn-primary"
-            disabled={loading}
-          >
+          <Button type="submit" className="w-full" disabled={loading}>
             {loading ? '처리 중...' : '회원가입'}
-          </button>
+          </Button>
         </form>
-      </div>
+
+        <div className="mt-6 text-center text-sm text-tu-text-secondary">
+          이미 계정이 있으신가요?{' '}
+          <Link to="/login" className="text-brand-purple hover:text-brand-blue transition-colors">
+            로그인
+          </Link>
+        </div>
+      </Card>
     </div>
   );
 };
